@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-pulseops
+  namespace: pulseops-staging
+  labels:
+    app: pulseops-w
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pulseops-w
+  template:
+    metadata:
+      labels:
+        app: pulseops-w
+    spec:
+      containers:
+      - name: pulseops-worker
+        image: pulseops-worker:v1
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: REDIS_HOST
+          value: "redis-service"
+        - name: POSTGRES_HOST
+          value: "db-service"
+        - name: POSTGRES_DB
+          value: "pulseops"
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: pulseops-secrets
+              key: POSTGRES_USER
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: pulseops-secrets
+              key: POSTGRES_PASSWORD
+        - name: CHECK_INTERVAL
+          valueFrom:
+            configMapKeyRef:
+              name: pulseops-config
+              key: CHECK_INTERVAL
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+

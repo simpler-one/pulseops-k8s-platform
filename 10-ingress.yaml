@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pulseops-ingress
+  namespace: pulseops-staging
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: app.pulseops.local
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: pulseops-f-service
+            port: 
+              number: 80
+  - host: api.pulseops.local
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: pulseops-b-service
+            port: 
+              number: 80
