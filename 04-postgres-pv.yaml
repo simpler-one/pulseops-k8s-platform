@@ -6,9 +6,9 @@ spec:
   capacity:
     storage: 2Gi
   accessModes:
-    - ReadWriteOnce
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
+    - ReadWriteOnce                     # taking read write from one node
+  persistentVolumeReclaimPolicy: Retain # retain the data, when pvc or deployment is deleted  
+  storageClassName: ""                  # link(selector) betweeen pvc and pv 
   hostPath:
     path: "/mnt/c/data/postgres-data"   # Points directly to C:\data\postgres-data on Windows
     type: DirectoryOrCreate 
